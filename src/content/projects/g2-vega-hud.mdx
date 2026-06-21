@@ -1,0 +1,39 @@
+---
+title: "Vega HUD for Even Realities G2"
+role: "Designer and hands-on builder"
+year: 2026
+outcomeSummary: "A glasses-first interface for brief, ask, recall, and system-status interactions with a personal AI stack."
+overview: "Vega HUD is an experimental smart-glasses client connected to a lightweight gateway and the broader personal AI system. The goal is to make useful interactions operable from the glasses rather than treating them as a mirrored phone display."
+problem: "Most assistant interfaces assume a screen, keyboard, or long-form voice interaction. Smart glasses require a smaller interaction model, strict response shaping, and clear handling of latency, duplicate actions, and degraded states."
+constraints:
+  - "Small display and limited interaction controls"
+  - "Mobile SDK and device-specific behavior"
+  - "Network latency and intermittent connectivity"
+  - "Responses must remain useful without becoming visually dense"
+approach: "Treat the glasses as a constrained surface with explicit modes, bounded response pages, duplicate-request protection, and visible runtime status."
+keyDecisions:
+  - decision: "Use explicit interaction modes rather than a single generic prompt"
+    reasoning: "Brief, ask, recall, and status have different response shapes and failure expectations."
+    alternatives:
+      - "One open-ended assistant mode"
+  - decision: "Expose runtime state directly on the device"
+    reasoning: "A constrained interface needs to tell the user whether it is configured, connected, waiting, or failing."
+    alternatives:
+      - "Hide all operational state behind the gateway"
+techStack:
+  - "TypeScript"
+  - "Node.js"
+  - "Cloudflare Tunnel"
+  - "Even Realities SDK"
+  - "Docker"
+impact:
+  metrics:
+    - label: "Interaction modes"
+      value: "4"
+  qualitative: "Produced a working glasses-driven control surface and a clearer model for how response shape should adapt to the physical interface."
+learnings:
+  - "Surface constraints should influence orchestration before generation, not after."
+  - "Operational visibility matters more when the interface is tiny."
+featured: true
+order: 2
+---

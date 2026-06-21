@@ -1,0 +1,48 @@
+---
+title: "Cognitive Control Plane"
+role: "Architect, product owner, and hands-on builder"
+year: 2026
+outcomeSummary: "A multi-service foundation for durable AI memory, runtime state, policy, and interaction governance."
+overview: "The Cognitive Control Plane is a long-running personal engineering project exploring what it takes to build an AI system that can retain durable context, reason over explicit state, and behave consistently across surfaces. It also became an experiment in how to govern AI-assisted software development when the codebase outgrows conversational memory."
+problem: "Most assistant systems are stateless at the point where continuity matters. Context is compressed into prompts, memories are retrieved without enough control, and implementation work can drift from the original intent while still appearing complete."
+constraints:
+  - "One human owner working across several services and repositories"
+  - "Limited local compute and coding-agent quota"
+  - "Privacy-sensitive personal data"
+  - "A need to evolve incrementally without pretending scaffolding is a finished capability"
+approach: "Build small services with explicit ownership boundaries, durable contracts, inspectable traces, and bounded implementation passes. As the project grew, add requirement-level evidence and gap tracking so completion could be assessed against the original specifications rather than against implementation activity."
+keyDecisions:
+  - decision: "Separate orchestration, runtime policy, and durable memory into explicit services"
+    reasoning: "The boundaries make ownership, fallbacks, and enforcement visible instead of burying them inside one prompt or one application."
+    alternatives:
+      - "A single monolithic assistant service"
+      - "Prompt-only memory and policy"
+  - decision: "Adopt requirement-level PASS, GAP, and AMENDED tracking"
+    reasoning: "Code, tests, reviews, and completion reports could all reinforce the same narrowed interpretation. Status needed to be earned through evidence tied back to the original requirement."
+    alternatives:
+      - "Treat merged pull requests as completion"
+      - "Rely on periodic narrative retrospectives"
+techStack:
+  - "Python"
+  - "FastAPI"
+  - "SQLite"
+  - "Docker"
+  - "Node-RED"
+  - "Local LLMs"
+impact:
+  metrics:
+    - label: "Services"
+      value: "Multiple independently deployable components"
+    - label: "Operating model"
+      value: "Requirement-to-evidence tracking"
+  qualitative: "Created a durable platform for continued experimentation while surfacing a reusable engineering lesson: implementation activity creates claims; evidence earns completion."
+learnings:
+  - "Specifications reduce drift but do not prove conformance."
+  - "Guidance, traces, and contract fields are not enforcement unless runtime behavior changes."
+  - "A solo project still needs explicit controls when agents mediate most of the implementation."
+featured: true
+order: 1
+---
+
+The public project material is maintained in the
+[projects-public repository](https://github.com/danielnguyen/projects-public/tree/main/cognitive-control-plane).

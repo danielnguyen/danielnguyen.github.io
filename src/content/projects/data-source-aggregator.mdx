@@ -1,0 +1,39 @@
+---
+title: "Personal Data Source Aggregator"
+role: "Architect and hands-on builder"
+year: 2026
+outcomeSummary: "A thin, read-only service that normalizes search across calendars, spreadsheets, and future personal-data connectors."
+overview: "The data-source aggregator provides a narrow interface over heterogeneous personal data without letting every consumer learn each source's authentication, query model, and response format."
+problem: "Personal information was spread across calendars, spreadsheets, and service-specific APIs. Direct integrations would duplicate connector logic and make privacy, sensitivity, and retrieval behavior harder to reason about."
+constraints:
+  - "Read-only by design"
+  - "Different source formats and retrieval capabilities"
+  - "Privacy and sensitivity controls"
+  - "Must remain small enough to operate in a home-lab environment"
+approach: "Define a normalized result contract, a minimal source registry, and targeted search/fetch behavior. Keep source-specific complexity inside connectors while preserving enough provenance for downstream reasoning."
+keyDecisions:
+  - decision: "Keep the service read-only"
+    reasoning: "Aggregation and retrieval can be made useful without introducing the much larger risk and product surface of write operations."
+    alternatives:
+      - "Bidirectional personal-data automation"
+  - decision: "Return normalized results with source references"
+    reasoning: "Consumers need a stable contract without losing provenance or the ability to fetch additional context."
+    alternatives:
+      - "Expose each source's native response format"
+techStack:
+  - "Python"
+  - "FastAPI"
+  - "Google Sheets"
+  - "ICS"
+  - "Docker"
+impact:
+  metrics:
+    - label: "Initial source types"
+      value: "Calendar and spreadsheets"
+  qualitative: "Established a reusable integration boundary for personal context while keeping connector behavior explicit and inspectable."
+learnings:
+  - "A thin normalization layer can reduce downstream complexity without becoming a data platform."
+  - "Read-only scope is a meaningful architectural control, not merely an MVP shortcut."
+featured: true
+order: 3
+---

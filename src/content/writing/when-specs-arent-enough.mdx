@@ -1,0 +1,59 @@
+---
+title: "When Specs Aren’t Enough"
+description: "How an AI-assisted project passed its tests, merged its code, and still drifted from its requirements."
+publishDate: 2026-06-21
+tags:
+  - "ai-assisted-engineering"
+  - "requirements"
+  - "software-delivery"
+draft: true
+---
+
+Software teams are being told to use specifications with coding agents. That is good advice, but it does not solve the whole problem.
+
+In one long-running project, we had specifications, implementation plans, tests, pull-request reviews, and completion reports. The project still drifted.
+
+The failure was subtle: every layer could agree with the same narrowed interpretation of the requirement.
+
+Code existed. Tests passed. Reviews found no blocking issue. Completion reports described the work as done. Yet some mandatory behavior existed only as scaffolding, trace-only logic, a manual path, or an integration that stopped at one service boundary.
+
+The system of evidence was internally consistent and still wrong.
+
+## The missing link
+
+The missing link was traceability from the original requirement to concrete evidence:
+
+1. What exactly did the specification require?
+2. Where is that behavior implemented?
+3. Which test proves the positive path?
+4. Which test proves the negative or fallback path?
+5. If the behavior crosses services, what proves that the full composition works?
+6. What remains incomplete?
+
+A checklist alone would not have fixed this. It could have become another polished abstraction layer. The checklist had to point to inspectable code and tests.
+
+## The lightweight correction
+
+We introduced three statuses:
+
+- `PASS` — the original requirement is satisfied by implementation and evidence
+- `GAP` — the behavior is missing, partial, unproven, or incorrectly composed
+- `AMENDED` — the specification itself changed for a legitimate product or architectural reason, with explicit human approval
+
+A merged correction does not automatically become `PASS`. A later review starts again from the original requirement and verifies the merged behavior.
+
+The governing principle became:
+
+> Implementation activity creates claims. Requirement-level evidence earns completion.
+
+## Why this matters
+
+As coding becomes cheaper, verification becomes more valuable.
+
+The bottleneck is no longer only producing software. It is preserving the chain between intent, implementation, and evidence when agents can generate all three with the same confident vocabulary.
+
+The answer is not maximal process. It is smaller claims, explicit gaps, and enough evidence that a human can challenge a conclusion without reconstructing the entire codebase.
+
+---
+
+This is a first draft. It will be expanded with the concrete failure sequence, the final checklist structure, and the trade-offs behind keeping the process deliberately lightweight.

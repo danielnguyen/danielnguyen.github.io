@@ -1,0 +1,31 @@
+---
+title: "Use requirement-level evidence instead of treating implementation activity as completion"
+date: 2026-06-21
+context: "A multi-repository AI-assisted project had accumulated code, tests, merged pull requests, and polished completion reports. A later review found that some mandatory requirements were only partially implemented, represented as scaffolding, or verified by tests written around the narrowed implementation."
+decision: "Track each mandatory requirement as PASS, GAP, or explicitly approved AMENDED, with concrete implementation and test evidence. Corrections remain GAP until a later review begins from the original requirement and verifies the merged behavior."
+alternatives:
+  - option: "Continue relying on plans, pull requests, tests, and completion reports"
+    pros:
+      - "Minimal additional process"
+      - "Fast forward progress"
+    cons:
+      - "All artifacts can share the same mistaken interpretation"
+      - "Partial implementation can look complete"
+  - option: "Build a heavyweight automated conformance platform"
+    pros:
+      - "Stronger mechanical enforcement"
+      - "Potentially reusable across many repositories"
+    cons:
+      - "High implementation and maintenance cost"
+      - "Would create a second large system before the lightweight workflow had been proven"
+reasoning: "The failure was not lack of documentation or tests. It was lack of a direct chain from the original requirement to inspectable evidence. A four-column checklist and three statuses were enough to expose uncertainty without turning the project into a compliance program."
+tags:
+  - "ai-assisted-engineering"
+  - "requirements"
+  - "delivery"
+  - "verification"
+---
+
+The resulting rule is intentionally simple:
+
+> Implementation activity creates claims. Requirement-level evidence earns completion.
